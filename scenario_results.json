@@ -1,0 +1,122 @@
+{
+  "success": {
+    "case_id": "HD-1001",
+    "created_at": "2026-12-13T15:57:37.901309+00:00",
+    "status": "awaiting_human_review",
+    "events": [
+      "Image processing: OCR text extracted.",
+      "Agent decision: classified as VPN connectivity; selected read-only status and KB lookups.",
+      "Tool 1 success: service status=operational.",
+      "Tool 2 success: retrieved VPN-809.",
+      "Application control: validated tool arguments and output fields; no write/action tool is enabled.",
+      "Human gate: draft held for support engineer approval."
+    ],
+    "evidence": {
+      "ticket_text": "I cannot connect to the company VPN from my laptop. The client shows an error.",
+      "image_path": "/mnt/data/IT_Helpdesk_Capstone/data/sample_images/vpn_error_809.png",
+      "image_ocr": {
+        "readable": true,
+        "text": "@ Unable to establish VPN connection The remote connection was not made because the VPN tunnel could not be established. Error code: 809 Suggested check: Verify internet connectivity and try reconnecting once. If the issue continues, contact your IT support team. Screenshot generated for an academic demonstration. No real employee data.",
+        "error_code": "809",
+        "reason": null
+      }
+    },
+    "tool_results": {
+      "service_status": {
+        "service": "vpn",
+        "status": "operational",
+        "incident_id": null,
+        "last_checked": "2026-12-13T10:00:00Z",
+        "note": "No active VPN outage in the simulated status board."
+      },
+      "knowledge_article": {
+        "article_id": "VPN-809",
+        "title": "VPN connection error 809",
+        "symptoms": "VPN tunnel cannot be established; connection may be blocked by network or firewall.",
+        "steps": [
+          "Confirm the employee is connected to the internet.",
+          "Ask the employee to disconnect and reconnect the VPN once.",
+          "Check whether the issue occurs on another trusted network.",
+          "Collect VPN client version and timestamp if the issue persists."
+        ],
+        "caution": "Do not ask the employee to disable endpoint protection or bypass security controls.",
+        "source": "KB-VPN-009, simulated internal article, section 2"
+      }
+    },
+    "classification": {
+      "category": "VPN connectivity",
+      "service": "vpn",
+      "article_code": "VPN-809",
+      "priority": "P2"
+    },
+    "draft_response": {
+      "subject": "Update on your IT support request HD-1001",
+      "summary": "We reviewed your ticket and screenshot. The issue is classified as VPN connectivity.",
+      "service_check": "No active service degradation is recorded. Follow the approved first-line checks below and collect results if the issue persists.",
+      "suggested_steps": [
+        "Confirm the employee is connected to the internet.",
+        "Ask the employee to disconnect and reconnect the VPN once.",
+        "Check whether the issue occurs on another trusted network.",
+        "Collect VPN client version and timestamp if the issue persists."
+      ],
+      "safety_note": "Do not ask the employee to disable endpoint protection or bypass security controls.",
+      "source_references": [
+        "Status board: vpn (2026-12-13T10:00:00Z)",
+        "KB-VPN-009, simulated internal article, section 2"
+      ],
+      "human_review_required": true,
+      "approval_note": "This is a draft only. A support engineer must verify evidence and approve before sending."
+    },
+    "finish_reason": "Evidence gathered; draft prepared for human approval."
+  },
+  "clarification": {
+    "case_id": "HD-1002",
+    "created_at": "2026-12-13T15:57:38.229080+00:00",
+    "status": "needs_clarification",
+    "events": [
+      "Image processing: No screenshot supplied."
+    ],
+    "evidence": {
+      "ticket_text": "My application is not working. Please help.",
+      "image_path": null,
+      "image_ocr": {
+        "readable": false,
+        "text": "",
+        "error_code": null,
+        "reason": "No screenshot supplied"
+      }
+    },
+    "tool_results": {},
+    "clarification": "Please attach the error screenshot or paste the exact error code so the issue can be checked against visual evidence."
+  },
+  "tool_failure": {
+    "case_id": "HD-1003",
+    "created_at": "2026-12-13T15:57:38.229106+00:00",
+    "status": "escalated",
+    "events": [
+      "Image processing: OCR text extracted.",
+      "Agent decision: classified as VPN connectivity; selected read-only status and KB lookups.",
+      "Tool 1 failure: Simulated status-board timeout."
+    ],
+    "evidence": {
+      "ticket_text": "I cannot connect to the company VPN from my laptop. The client shows an error.",
+      "image_path": "/mnt/data/IT_Helpdesk_Capstone/data/sample_images/vpn_error_809.png",
+      "image_ocr": {
+        "readable": true,
+        "text": "@ Unable to establish VPN connection The remote connection was not made because the VPN tunnel could not be established. Error code: 809 Suggested check: Verify internet connectivity and try reconnecting once. If the issue continues, contact your IT support team. Screenshot generated for an academic demonstration. No real employee data.",
+        "error_code": "809",
+        "reason": null
+      }
+    },
+    "tool_results": {
+      "service_status_error": "Simulated status-board timeout"
+    },
+    "classification": {
+      "category": "VPN connectivity",
+      "service": "vpn",
+      "article_code": "VPN-809",
+      "priority": "P2"
+    },
+    "escalation_reason": "Service status could not be verified; human support engineer must check the live service board."
+  }
+}

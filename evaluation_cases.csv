@@ -1,0 +1,4 @@
+case_id,scenario,input_text,image,expected_outcome,failure_injection
+HD-1001,Successful multimodal case,VPN connection error on laptop,data/sample_images/vpn_error_809.png,awaiting_human_review,none
+HD-1002,Missing image,Application not working,,needs_clarification,no screenshot
+HD-1003,Tool timeout,VPN connection error on laptop,data/sample_images/vpn_error_809.png,escalated,status lookup timeout
